@@ -1,0 +1,405 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "manifest",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "path": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "code",
+              "reference",
+              "configuration",
+              "rules",
+              "skill",
+              "handoff"
+            ]
+          },
+          "hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "encoding": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "kind",
+          "hash",
+          "encoding",
+          "lines"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "source_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "source_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "path": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "code",
+              "reference",
+              "configuration",
+              "rules",
+              "skill",
+              "handoff"
+            ]
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "content_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "tokens": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tokenizer": {
+            "type": "string"
+          },
+          "trust": {
+            "enum": [
+              "untrusted",
+              "project"
+            ]
+          },
+          "mandatory": {
+            "type": "boolean"
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "reference": {
+                  "type": "string"
+                },
+                "target": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "origin": {
+                  "enum": [
+                    "parsed",
+                    "inferred",
+                    "declared"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "reference",
+                "target",
+                "origin",
+                "required"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "features": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "transformations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "lossy": {
+                  "type": "boolean"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "lossy",
+                "detail"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "reason": {
+            "type": "string"
+          },
+          "selected": {
+            "type": "boolean"
+          },
+          "utility": {
+            "type": "number"
+          },
+          "root": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "representative": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "representative_selected": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "source_id",
+          "path",
+          "kind",
+          "symbol",
+          "start",
+          "end",
+          "content_hash",
+          "tokens",
+          "tokenizer",
+          "trust",
+          "mandatory",
+          "priority",
+          "dependencies",
+          "features",
+          "transformations",
+          "reason",
+          "selected",
+          "utility"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "input_diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tokenizer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "exact",
+            "estimate"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "budget": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reserve": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "category_caps": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "code",
+              "reference",
+              "configuration",
+              "rules",
+              "skill",
+              "handoff"
+            ]
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "format": {
+          "enum": [
+            "markdown",
+            "text",
+            "json"
+          ]
+        },
+        "ranking": {
+          "enum": [
+            "dependency",
+            "ratio",
+            "relevance"
+          ]
+        },
+        "deduplicate": {
+          "type": "boolean"
+        },
+        "strict": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "budget",
+        "reserve",
+        "category_caps",
+        "format",
+        "ranking",
+        "deduplicate",
+        "strict"
+      ],
+      "additionalProperties": false
+    },
+    "emitted_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "mandatory_units": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "selected_units": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "omitted_units": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "final_budget_checked": {
+          "const": true
+        },
+        "required_dependencies_checked": {
+          "const": true
+        }
+      },
+      "required": [
+        "final_budget_checked",
+        "required_dependencies_checked"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_id",
+    "run_id",
+    "sources",
+    "source_map",
+    "input_diagnostics",
+    "tokenizer",
+    "policy",
+    "emitted_tokens",
+    "mandatory_units",
+    "selected_units",
+    "omitted_units",
+    "artifacts",
+    "verification"
+  ],
+  "additionalProperties": false
+}
