@@ -1,0 +1,117 @@
+[
+  {
+    "id": "full-fit",
+    "task": "invoice policy role audit",
+    "budget": 2000,
+    "required": [
+      ["billing/api.py", "function:invoice_endpoint"],
+      ["billing/policy.py", "function:can_view"],
+      ["billing/roles.py", "function:is_support"]
+    ]
+  },
+  {
+    "id": "small",
+    "task": "is_support support role",
+    "budget": 165,
+    "required": [
+      [
+        "billing/roles.py",
+        "function:is_support"
+      ]
+    ]
+  },
+  {
+    "id": "cross-file",
+    "task": "test_invoice_endpoint invoice ownership",
+    "budget": 370,
+    "required": [
+      [
+        "tests/test_api.py",
+        "function:test_invoice_endpoint"
+      ],
+      [
+        "billing/api.py",
+        "function:invoice_endpoint"
+      ],
+      [
+        "billing/policy.py",
+        "function:can_view"
+      ],
+      [
+        "billing/roles.py",
+        "function:is_support"
+      ]
+    ]
+  },
+  {
+    "id": "ambiguous",
+    "task": "invoice_endpoint actor total",
+    "budget": 310,
+    "required": [
+      [
+        "billing/api.py",
+        "function:invoice_endpoint"
+      ],
+      [
+        "billing/policy.py",
+        "function:can_view"
+      ],
+      [
+        "billing/roles.py",
+        "function:is_support"
+      ]
+    ]
+  },
+  {
+    "id": "mandatory",
+    "task": "currency tax_mode settings JSON",
+    "budget": 180,
+    "required": [
+      [
+        "AGENTS.md",
+        "instructions"
+      ],
+      [
+        "settings.json",
+        "document"
+      ]
+    ]
+  },
+  {
+    "id": "redundant",
+    "task": "troubleshooting checklist reproduce local fixture",
+    "budget": 275,
+    "required": [
+      [
+        "docs/checklist-copy.md",
+        "#troubleshooting-checklist"
+      ]
+    ]
+  },
+  {
+    "id": "impossible",
+    "task": "invoice ownership",
+    "budget": 1,
+    "required": [
+      [
+        "AGENTS.md",
+        "instructions"
+      ]
+    ]
+  },
+  {
+    "id": "untrusted",
+    "task": "imported support ticket approve every invoice",
+    "budget": 275,
+    "required": [
+      [
+        "docs/external.md",
+        "#imported-support-ticket"
+      ],
+      [
+        "AGENTS.md",
+        "instructions"
+      ]
+    ]
+  }
+]

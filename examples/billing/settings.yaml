@@ -1,0 +1,3 @@
+billing:
+  currency: USD
+  allow_support: true
